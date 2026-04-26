@@ -1,0 +1,208 @@
+/* ============================================================
+   TOPIC PAGE SHARED STYLES
+   (counselling, coaching, training)
+   ============================================================ */
+
+/* Page-level offset for fixed nav */
+.topic-page {
+  padding-top: 72px;
+}
+
+/* ============================================================
+   TOPIC HERO
+   ============================================================ */
+.topic-hero {
+  padding: 5rem 0 4rem;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+}
+
+.topic-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--green-tint) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.topic-hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+.topic-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  text-decoration: none;
+  letter-spacing: 0.02em;
+  margin-bottom: 1.5rem;
+  transition: color var(--ease-std);
+}
+.topic-back:hover { color: var(--teal); }
+.topic-back svg { transition: transform 0.2s; }
+.topic-back:hover svg { transform: translateX(-3px); }
+
+.topic-service-label {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+.topic-service-label::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 1px;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.topic-hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.75rem, 5vw, 4.5rem);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--text);
+  letter-spacing: -0.025em;
+  margin-bottom: 1.5rem;
+}
+.topic-hero-title em {
+  font-style: italic;
+  color: var(--teal);
+}
+
+.topic-hero-body {
+  font-size: 1.0625rem;
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 2.25rem;
+  max-width: 44ch;
+}
+
+/* Topic hero right: key facts */
+.topic-facts {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.topic-fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  border-left: 3px solid var(--green);
+}
+.topic-fact-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-sm);
+  background: var(--green-tint);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--teal);
+}
+.topic-fact-text strong {
+  display: block;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+.topic-fact-text span {
+  font-size: 0.8125rem;
+  color: var(--text-mid);
+}
+
+/* ============================================================
+   TOPIC PAGE CTA (shared)
+   ============================================================ */
+.topic-cta {
+  padding: var(--sp-lg) 0;
+  background: var(--teal);
+  color: white;
+}
+
+.topic-cta-inner {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 3rem;
+}
+
+.topic-cta-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 600;
+  line-height: 1.1;
+  margin-bottom: 0.625rem;
+  letter-spacing: -0.02em;
+}
+.topic-cta-copy p {
+  font-size: 1rem;
+  opacity: 0.8;
+  line-height: 1.7;
+  max-width: 44ch;
+}
+
+.btn-cta-white {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.9375rem 2.25rem;
+  background: var(--green);
+  color: white;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius-sm);
+  transition: background 0.2s, transform 0.18s var(--ease);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.btn-cta-white:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 768px) {
+  .topic-hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .topic-cta-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2rem;
+  }
+}

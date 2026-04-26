@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge4S — Variant Navigator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Outfit', system-ui, sans-serif;
+      background: #f7f8f6;
+      color: #141414;
+      min-height: 100vh;
+      padding: 3rem 2rem;
+    }
+    .header {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+    }
+    .header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .header h1 em { font-style: normal; color: #16C79A; }
+    .header p { font-size: 0.9375rem; color: #4a4a48; }
+    .grid {
+      max-width: 900px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    .group {
+      background: white;
+      border: 1px solid #e8e8e6;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .group-header {
+      padding: 1.25rem 1.5rem;
+      border-bottom: 1px solid #e8e8e6;
+      background: #f7f8f6;
+    }
+    .group-header h2 {
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8a8a87;
+      margin-bottom: 0.25rem;
+    }
+    .group-header p {
+      font-size: 0.875rem;
+      color: #4a4a48;
+    }
+    .link-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .variant-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.125rem 1.5rem;
+      border-bottom: 1px solid #e8e8e6;
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.15s;
+    }
+    .variant-link:last-child { border-bottom: none; }
+    .variant-link:hover { background: #f0fdf8; }
+    .link-info { }
+    .link-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px; height: 24px;
+      background: #16C79A;
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 4px;
+      margin-right: 0.75rem;
+    }
+    .link-name { font-weight: 600; font-size: 0.9375rem; }
+    .link-desc { font-size: 0.8125rem; color: #8a8a87; margin-top: 0.2rem; padding-left: calc(24px + 0.75rem); }
+    .link-arrow { color: #16C79A; font-size: 1rem; }
+    .divider {
+      max-width: 900px;
+      margin: 2.5rem auto 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8a8a87;
+    }
+    .note {
+      max-width: 900px;
+      margin: 2rem auto 0;
+      padding: 1.25rem 1.5rem;
+      background: white;
+      border: 1px solid #e8e8e6;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      color: #4a4a48;
+      line-height: 1.65;
+    }
+    .note strong { color: #141414; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Bridge<em>4S</em> — Variant Navigator</h1>
+    <p>Pick a homepage layout and a topic-page layout to review. They're linked to each other within each variant set (A↔A, B↔B, C↔C).</p>
+  </div>
+
+  <div class="divider">Homepage Variants — Services Section Layout</div>
+  <div class="grid">
+    <div class="group">
+      <div class="group-header">
+        <h2>Variant A</h2>
+        <p>Cards — Three bordered cards in a row, with hover lift</p>
+      </div>
+      <div class="link-list">
+        <a href="index-a.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">A</span>
+            <span class="link-name">Homepage A</span>
+            <p class="link-desc">Conventional cards with icon, title, desc, and link</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">
+        <h2>Variant B</h2>
+        <p>Feature Strips — Full-width horizontal bands per service</p>
+      </div>
+      <div class="link-list">
+        <a href="index-b.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">B</span>
+            <span class="link-name">Homepage B</span>
+            <p class="link-desc">Bold editorial strips with large service name + content columns</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">
+        <h2>Variant C</h2>
+        <p>Large-Number Blocks — Ghost numerals as layout element</p>
+      </div>
+      <div class="link-list">
+        <a href="index-c.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">C</span>
+            <span class="link-name">Homepage C</span>
+            <p class="link-desc">Three bordered blocks, oversized 01/02/03 behind content</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider">Topic Page Variants — Counselling Layout</div>
+  <div class="grid">
+    <div class="group">
+      <div class="group-header">
+        <h2>Topic Layout A</h2>
+        <p>Oversized Heading + Horizontal Rules</p>
+      </div>
+      <div class="link-list">
+        <a href="counselling-a.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">A</span>
+            <span class="link-name">Counselling A</span>
+            <p class="link-desc">"COUNSELLING" as giant typographic element, ruled sections below</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">
+        <h2>Topic Layout B</h2>
+        <p>Sticky Label + Content Column</p>
+      </div>
+      <div class="link-list">
+        <a href="counselling-b.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">B</span>
+            <span class="link-name">Counselling B</span>
+            <p class="link-desc">Rotated vertical service name on left, content scrolls right</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+    <div class="group">
+      <div class="group-header">
+        <h2>Topic Layout C</h2>
+        <p>Process-Stage Layout</p>
+      </div>
+      <div class="link-list">
+        <a href="counselling-c.html" class="variant-link">
+          <div class="link-info">
+            <span class="link-letter">C</span>
+            <span class="link-name">Counselling C</span>
+            <p class="link-desc">Numbered stage rows (01→05) as the primary structural element</p>
+          </div>
+          <span class="link-arrow">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="note">
+    <strong>Next step:</strong> Once you choose one homepage variant (A/B/C) and one topic-page variant (A/B/C), I'll build the final <code>index.html</code> + <code>counselling.html</code> + <code>coaching.html</code> + <code>training.html</code> using your picks. The logo placeholder can be replaced by dropping your logo file into <code>assets/</code> and updating the nav.
+  </div>
+</body>
+</html>

@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Counselling — Bridge4S · Topic Layout B: Sticky Label + Content Column</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/topic.css">
+  <style>
+    /* ── LAYOUT B: STICKY LABEL + CONTENT COLUMN ── */
+
+    /* Two-column wrapper: narrow sticky label + wide content */
+    .sticky-layout {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      min-height: 100vh;
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── LEFT: sticky vertical label ── */
+    .sticky-sidebar {
+      position: sticky;
+      top: 72px;
+      height: calc(100vh - 72px);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 3rem;
+      background: white;
+    }
+
+    .sidebar-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .sidebar-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-bottom: 1rem;
+    }
+
+    /* ── RIGHT: scrollable content ── */
+    .content-col {
+      padding: 0;
+    }
+
+    /* Page header at the top of content col */
+    .col-header {
+      padding: 4rem var(--gutter) 3rem calc(var(--gutter) * 1.5);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .col-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: color var(--ease-std);
+    }
+    .col-back:hover { color: var(--teal); }
+
+    .col-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .col-eyebrow::before {
+      content: '';
+      display: block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .col-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.5rem, 5vw, 4.5rem);
+      font-weight: 600;
+      line-height: 1.02;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .col-title em { font-style: italic; color: var(--teal); }
+
+    .col-intro {
+      font-size: 1.125rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 58ch;
+      margin-bottom: 2rem;
+    }
+
+    /* Content sections */
+    .col-section {
+      padding: 3.5rem var(--gutter) 3.5rem calc(var(--gutter) * 1.5);
+      border-bottom: 1px solid var(--border);
+    }
+    .col-section:last-child { border-bottom: none; }
+
+    .col-section-eyebrow {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .col-section-eyebrow::before {
+      content: '';
+      width: 1.25rem;
+      height: 1px;
+      background: var(--green);
+    }
+
+    .col-section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .col-section-title em { font-style: italic; color: var(--teal); }
+
+    .col-section-body {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      max-width: 64ch;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Pull quote */
+    .pull-quote {
+      margin: 2rem 0;
+      padding: 2rem 2.5rem;
+      background: var(--light-bg);
+      border-left: 3px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .pull-quote p {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-style: italic;
+      color: var(--teal);
+      line-height: 1.5;
+      letter-spacing: -0.01em;
+    }
+
+    /* Process steps */
+    .process-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 1.5rem;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 1.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--border-light);
+      align-items: start;
+    }
+    .step:first-child { border-top: none; padding-top: 0; }
+    .step-num {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+    }
+    .step-content strong {
+      display: block;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text);
+      margin-bottom: 0.375rem;
+    }
+    .step-content p {
+      font-size: 0.9375rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+
+    /* Two-col list */
+    .two-col-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .tcl-item {
+      padding: 1.25rem;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 0.9375rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+    .tcl-item strong {
+      display: block;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 0.25rem;
+      font-size: 1rem;
+    }
+
+    /* CTA section inside content col */
+    .col-cta {
+      padding: 4rem var(--gutter) 4rem calc(var(--gutter) * 1.5);
+      background: var(--teal);
+      color: white;
+    }
+    .col-cta h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.5vw, 3rem);
+      font-weight: 600;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .col-cta p {
+      font-size: 1rem;
+      opacity: 0.8;
+      line-height: 1.75;
+      max-width: 48ch;
+      margin-bottom: 2rem;
+    }
+
+    /* Testimonials inside content col */
+    .col-testimonials {
+      padding: 4rem var(--gutter) 4rem calc(var(--gutter) * 1.5);
+      background: var(--light-bg);
+    }
+    .col-testimonials .testimonials-grid { margin-top: 2.5rem; }
+
+    @media (max-width: 900px) {
+      .sticky-layout {
+        grid-template-columns: 1fr;
+      }
+      .sticky-sidebar { display: none; }
+      .col-header,
+      .col-section,
+      .col-cta,
+      .col-testimonials {
+        padding-left: var(--gutter);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .two-col-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="topic-page">
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index-b.html" class="nav-logo">
+      <span class="logo-wordmark">Bridge<em>4S</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="counselling-b.html" class="active">Counselling</a></li>
+      <li><a href="coaching-b.html">Coaching</a></li>
+      <li><a href="training-b.html">Training</a></li>
+      <li><a href="index-b.html#about">About</a></li>
+      <li><a href="index-b.html#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;margin-left:2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- STICKY LAYOUT WRAPPER -->
+  <div class="sticky-layout">
+
+    <!-- LEFT: Sticky sidebar label -->
+    <aside class="sticky-sidebar" aria-hidden="true">
+      <div class="sidebar-dot"></div>
+      <span class="sidebar-label">Counselling</span>
+    </aside>
+
+    <!-- RIGHT: Content column -->
+    <div class="content-col">
+
+      <!-- Header -->
+      <div class="col-header">
+        <a href="index-b.html" class="col-back animate-in">
+          ← Bridge4S
+        </a>
+        <p class="col-eyebrow animate-in delay-1">Higher Education Counselling</p>
+        <h1 class="col-title animate-in delay-2">
+          From aspiration<br>to <em>admission.</em>
+        </h1>
+        <p class="col-intro animate-in delay-3">
+          Expert guidance for students navigating higher education in the US, Europe, and India.
+          We start with listening, and we don't stop until you have an answer.
+        </p>
+        <a href="#" class="btn-primary animate-in delay-4">Talk to us <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+      </div>
+
+      <!-- Section 1: What it is -->
+      <div class="col-section">
+        <p class="col-section-eyebrow animate-in">What it is</p>
+        <h2 class="col-section-title animate-in delay-1">Guidance built around<br>your reality.</h2>
+        <p class="col-section-body animate-in delay-1">Counselling at Bridge4S isn't about pushing students toward the biggest name they can reach. It's about understanding your profile, your goals, your constraints — and building a strategy that's honest, realistic, and genuinely in your interest.</p>
+        <div class="pull-quote animate-in delay-2">
+          <p>"Not advisors on the sidelines. Partners in the room."</p>
+        </div>
+        <div class="two-col-list animate-in delay-2">
+          <div class="tcl-item">
+            <strong>Masters Abroad</strong>
+            US, UK, Europe — full strategy and application support
+          </div>
+          <div class="tcl-item">
+            <strong>Bachelors Abroad</strong>
+            International undergraduate admissions guidance
+          </div>
+          <div class="tcl-item">
+            <strong>Masters in India</strong>
+            Domestic postgraduate programmes and entrance prep
+          </div>
+          <div class="tcl-item">
+            <strong>US &amp; Europe Focus</strong>
+            Deep knowledge of top university admissions processes
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: How it works -->
+      <div class="col-section" style="background: var(--light-bg);">
+        <p class="col-section-eyebrow animate-in">How it works</p>
+        <h2 class="col-section-title animate-in delay-1">A process built<br>around <em>you.</em></h2>
+        <p class="col-section-body animate-in delay-1">Every student's journey is different. Our process adapts to yours — from the first call to the final decision.</p>
+        <div class="process-steps animate-in delay-2">
+          <div class="step">
+            <span class="step-num">01</span>
+            <div class="step-content">
+              <strong>Intro Call</strong>
+              <p>A free 30-minute conversation to understand your goals, situation, and whether we're the right fit for each other.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">02</span>
+            <div class="step-content">
+              <strong>Profile Assessment</strong>
+              <p>An honest evaluation of your academic background, test scores, extracurriculars, and career direction.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">03</span>
+            <div class="step-content">
+              <strong>Strategy &amp; Shortlisting</strong>
+              <p>A targeted university list based on your profile, aspirations, and constraints — realistic and well-calibrated.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">04</span>
+            <div class="step-content">
+              <strong>Application Support</strong>
+              <p>Ongoing calls, essay strategy and reviews, document support, and deadline management throughout the cycle.</p>
+            </div>
+          </div>
+          <div class="step">
+            <span class="step-num">05</span>
+            <div class="step-content">
+              <strong>Offer &amp; Beyond</strong>
+              <p>Help interpreting your offers, making the final decision, and preparing for life on the other side of acceptance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Who it's for -->
+      <div class="col-section">
+        <p class="col-section-eyebrow animate-in">Who it's for</p>
+        <h2 class="col-section-title animate-in delay-1">Students with ambition<br>and <em>questions.</em></h2>
+        <p class="col-section-body animate-in delay-1">You don't need to have it all figured out. Many of our students come to us with a direction but no map. Some have a specific university in mind; others aren't sure where to begin. Either way, there's a place for you here.</p>
+        <div class="two-col-list animate-in delay-2">
+          <div class="tcl-item">Final-year undergraduates exploring postgraduate options</div>
+          <div class="tcl-item">Working professionals considering a return to education</div>
+          <div class="tcl-item">Students targeting competitive programmes in the US or Europe</div>
+          <div class="tcl-item">Anyone who wants honest advice, not just reassurance</div>
+        </div>
+      </div>
+
+      <!-- Testimonials -->
+      <div class="col-testimonials">
+        <div class="section-header animate-in">
+          <span class="section-eyebrow">What students say</span>
+          <h2 class="section-title">A few of the journeys<br>we've been part of.</h2>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card animate-in delay-1">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">Anjali T.</p>
+              <p class="testimonial-detail">Masters in Data Science · University of Edinburgh</p>
+            </div>
+          </div>
+          <div class="testimonial-card animate-in delay-2">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">Rohan M.</p>
+              <p class="testimonial-detail">MBA · IE Business School, Madrid</p>
+            </div>
+          </div>
+          <div class="testimonial-card animate-in delay-3">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+              </div>
+            </div>
+            <div class="testimonial-info">
+              <p class="testimonial-name">Priyanka L.</p>
+              <p class="testimonial-detail">MSc Computer Science · TU Munich</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="col-cta animate-in">
+        <h2>Start with a conversation.</h2>
+        <p>No commitment, no pressure. Just an honest discussion about where you want to go and whether we can help you get there.</p>
+        <a href="#" class="btn-cta-white">
+          Talk to us
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+        </a>
+      </div>
+
+    </div><!-- /content-col -->
+  </div><!-- /sticky-layout -->
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="index-b.html" class="footer-brand">Bridge<em>4S</em></a>
+    <ul class="footer-links">
+      <li><a href="counselling-b.html">Counselling</a></li>
+      <li><a href="coaching-b.html">Coaching</a></li>
+      <li><a href="training-b.html">Training</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Bridge4S. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
