@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coaching — Bridge4S · Topic Layout A: Oversized Heading + Rules</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/topic.css">
+  <style>
+    /* ── LAYOUT A: OVERSIZED HEADING + HORIZONTAL RULES ── */
+
+    /* Giant decorative page heading */
+    .page-masthead {
+      padding: 5rem 0 0;
+      overflow: hidden;
+      background: white;
+      position: relative;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .masthead-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      position: relative;
+    }
+
+    .masthead-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      margin-bottom: 2rem;
+    }
+    .masthead-eyebrow::before {
+      content: '';
+      display: block;
+      width: 2rem;
+      height: 1px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    /* The oversized heading — typographic layout element */
+    .masthead-word {
+      font-family: var(--font-display);
+      font-size: clamp(5rem, 14vw, 13rem);
+      font-weight: 700;
+      color: var(--text);
+      letter-spacing: -0.04em;
+      line-height: 0.9;
+      display: block;
+      margin-bottom: -0.05em;
+    }
+
+    /* Intro below the large word, overlapping slightly */
+    .masthead-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: end;
+      padding: 2.5rem 0 3.5rem;
+      border-top: 1px solid var(--border);
+      margin-top: 0.5rem;
+    }
+
+    .masthead-headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      font-weight: 500;
+      font-style: italic;
+      color: var(--teal);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+
+    .masthead-body {
+      font-size: 1.0625rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+    }
+
+    /* ── RULED CONTENT SECTIONS ── */
+    .ruled-section {
+      border-top: 1px solid var(--border);
+    }
+
+    .ruled-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: var(--sp-lg) var(--gutter);
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .ruled-label {
+      position: sticky;
+      top: calc(72px + 2rem);
+    }
+
+    .ruled-label-text {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+    .ruled-label-text::before {
+      content: '';
+      display: block;
+      width: 1.5rem;
+      height: 1px;
+      background: var(--green);
+      flex-shrink: 0;
+    }
+
+    .ruled-label-num {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 5rem;
+      font-weight: 700;
+      color: var(--border);
+      line-height: 1;
+      letter-spacing: -0.04em;
+      margin-top: 0.5rem;
+    }
+
+    .ruled-content { }
+
+    .ruled-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 2.25rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .ruled-title em { font-style: italic; color: var(--teal); }
+
+    .ruled-body {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.5rem;
+      max-width: 60ch;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 0.9375rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+    }
+    .feature-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 0.55rem;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .detail-item {
+      padding: 1.5rem;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--green);
+    }
+    .detail-item strong {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9375rem;
+      color: var(--text);
+      margin-bottom: 0.375rem;
+    }
+    .detail-item span {
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.55;
+    }
+
+    @media (max-width: 768px) {
+      .masthead-intro { grid-template-columns: 1fr; gap: 1.5rem; }
+      .ruled-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .ruled-label { position: static; }
+      .ruled-label-num { display: none; }
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="topic-page">
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="home-a.html" class="nav-logo">
+      <span class="logo-wordmark">Bridge<em>4S</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="counselling-a.html">Counselling</a></li>
+      <li><a href="coaching-a.html" class="active">Coaching</a></li>
+      <li><a href="home-a.html#about">About</a></li>
+      <li><a href="home-a.html#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;margin-left:2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE MASTHEAD -->
+  <div class="page-masthead">
+    <div class="masthead-inner">
+      <p class="masthead-eyebrow animate-in">
+        <a href="home-a.html" style="text-decoration:none;color:inherit;display:flex;align-items:center;gap:0.5rem;">
+          ← Back to Bridge4S
+        </a>
+      </p>
+      <span class="masthead-word animate-in delay-1">Coaching</span>
+      <div class="masthead-intro animate-in delay-2">
+        <p class="masthead-headline">For professionals ready to grow with intention.</p>
+        <p class="masthead-body">Whether you're navigating a career transition, stepping into leadership for the first time, or simply feel stuck — this is where the work begins.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 1: WHAT IT IS -->
+  <div class="ruled-section">
+    <div class="ruled-inner">
+      <div class="ruled-label animate-in">
+        <span class="ruled-label-text">What it is</span>
+        <span class="ruled-label-num" aria-hidden="true">01</span>
+      </div>
+      <div class="ruled-content animate-in delay-1">
+        <h2 class="ruled-title">Guidance from people who've<br>actually <em>led.</em></h2>
+        <p class="ruled-body">Our coaches aren't certified generalists reciting frameworks. They spent 30+ years leading teams, functions, and organisations before they ever coached anyone. That experience shows up in every session — direct, grounded, and specific to your situation.</p>
+        <p class="ruled-body">Coaching at Bridge4S is a working relationship, not a one-off pep talk. It's built on honest conversation, regular sessions, and a clear plan for where you're trying to go.</p>
+        <div class="detail-grid">
+          <div class="detail-item">
+            <strong>Career Coaching</strong>
+            <span>Navigating transitions, promotions, and pivots with clarity</span>
+          </div>
+          <div class="detail-item">
+            <strong>Executive Presence</strong>
+            <span>Communication, leadership style, and how you show up in the room</span>
+          </div>
+          <div class="detail-item">
+            <strong>New Manager Coaching</strong>
+            <span>Practical support for first-time people leaders</span>
+          </div>
+          <div class="detail-item">
+            <strong>Life &amp; Purpose</strong>
+            <span>Clarifying direction when the path forward feels unclear</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 2: HOW IT WORKS -->
+  <div class="ruled-section" style="background: var(--light-bg);">
+    <div class="ruled-inner">
+      <div class="ruled-label animate-in">
+        <span class="ruled-label-text">How it works</span>
+        <span class="ruled-label-num" aria-hidden="true">02</span>
+      </div>
+      <div class="ruled-content animate-in delay-1">
+        <h2 class="ruled-title">A structured process,<br><em>built around you.</em></h2>
+        <p class="ruled-body">We start by understanding where you actually are — not where you think you should be. Every engagement is shaped around your goals, your constraints, and your timeline.</p>
+        <ul class="feature-list">
+          <li><strong style="color:var(--text);margin-right:.375rem">Intro Call.</strong> A free 30-minute conversation to understand your goals, situation, and whether we're the right fit for each other.</li>
+          <li><strong style="color:var(--text);margin-right:.375rem">Discovery.</strong> An honest look at your current reality — strengths, blind spots, and what's actually holding you back.</li>
+          <li><strong style="color:var(--text);margin-right:.375rem">Coaching Plan.</strong> A personalised roadmap with clear milestones, built around your goals and pace.</li>
+          <li><strong style="color:var(--text);margin-right:.375rem">Ongoing Sessions.</strong> Regular 1:1 sessions with real accountability — not just conversation, but follow-through.</li>
+          <li><strong style="color:var(--text);margin-right:.375rem">Milestones &amp; Beyond.</strong> Review progress, recalibrate the plan, and keep building from there.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 3: WHO IT'S FOR -->
+  <div class="ruled-section">
+    <div class="ruled-inner">
+      <div class="ruled-label animate-in">
+        <span class="ruled-label-text">Who it's for</span>
+        <span class="ruled-label-num" aria-hidden="true">03</span>
+      </div>
+      <div class="ruled-content animate-in delay-1">
+        <h2 class="ruled-title">People with momentum<br>and <em>questions.</em></h2>
+        <p class="ruled-body">You don't need a crisis to benefit from coaching. Many of the people we work with are doing fine on paper — they just want a sharper sense of direction, or a thinking partner who's been where they're trying to go.</p>
+        <ul class="feature-list">
+          <li>Professionals navigating a career transition or promotion</li>
+          <li>First-time managers finding their leadership style</li>
+          <li>Founders and operators making high-stakes decisions alone</li>
+          <li>Anyone who feels stuck and wants an honest thinking partner</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-eyebrow">What clients say</span>
+        <h2 class="section-title">A few of the people<br>we've worked with.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-in delay-1">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Meera K.</p>
+            <p class="testimonial-detail">Senior Manager → Director, promoted within 8 months</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-2">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Arjun D.</p>
+            <p class="testimonial-detail">Founder · Found clarity in how he leads his team</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-3">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Kavya R.</p>
+            <p class="testimonial-detail">Career switch · Marketing to Product, 1 year in</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="topic-cta">
+    <div class="topic-cta-inner">
+      <div class="topic-cta-copy animate-in">
+        <h2>Start with a conversation.</h2>
+        <p>No commitment, no pressure. Just an honest discussion about where you want to go and whether we can help you get there.</p>
+      </div>
+      <a href="#" class="btn-cta-white animate-in delay-2">
+        Talk to us
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="home-a.html" class="footer-brand">Bridge<em>4S</em></a>
+    <ul class="footer-links">
+      <li><a href="counselling-a.html">Counselling</a></li>
+      <li><a href="coaching-a.html">Coaching</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Bridge4S. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

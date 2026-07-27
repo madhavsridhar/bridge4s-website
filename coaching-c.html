@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coaching — Bridge4S · Topic Layout C: Process-Stage Layout</title>
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/topic.css">
+  <style>
+    /* ── LAYOUT C: PROCESS-STAGE LAYOUT ── */
+    .page-header {
+      padding: 5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .page-header::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(160deg, var(--green-tint) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    .page-header-inner {
+      position: relative;
+      z-index: 1;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 5rem;
+      align-items: end;
+    }
+
+    .page-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8125rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      text-decoration: none;
+      margin-bottom: 1.5rem;
+      transition: color var(--ease-std);
+    }
+    .page-back:hover { color: var(--teal); }
+
+    .page-eyebrow {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      margin-bottom: 1.25rem;
+    }
+    .page-eyebrow::before {
+      content: '';
+      width: 2rem; height: 1px;
+      background: var(--green); flex-shrink: 0;
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      font-weight: 600;
+      line-height: 1.02;
+      color: var(--text);
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    .page-title em { font-style: italic; color: var(--teal); }
+
+    .page-intro {
+      font-size: 1.0625rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 44ch;
+      margin-bottom: 2.25rem;
+    }
+
+    .header-highlights {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+    .highlight-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      border-left: 3px solid var(--green);
+    }
+    .highlight-icon {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: var(--green-tint);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      color: var(--teal);
+    }
+    .highlight-text {
+      font-size: 0.9375rem;
+      color: var(--text);
+      font-weight: 500;
+      line-height: 1.4;
+    }
+    .highlight-text span {
+      display: block;
+      font-size: 0.8125rem;
+      color: var(--text-mid);
+      font-weight: 400;
+    }
+
+    .intro-band {
+      padding: var(--sp-lg) 0;
+      border-bottom: 1px solid var(--border);
+      background: white;
+    }
+    .intro-band-inner {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .intro-band-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 2.5vw, 2.375rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .intro-band-title em { font-style: italic; color: var(--teal); }
+    .intro-band-body {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+    }
+    .intro-band-right {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .intro-fact {
+      padding: 1.5rem;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      text-align: center;
+    }
+    .intro-fact .fact-num {
+      font-family: var(--font-display);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--teal);
+      line-height: 1;
+      display: block;
+      margin-bottom: 0.375rem;
+    }
+    .intro-fact .fact-label {
+      font-size: 0.8125rem;
+      color: var(--text-mid);
+      line-height: 1.45;
+    }
+
+    .process-section {
+      padding: var(--sp-xl) 0;
+      background: var(--light-bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .process-header {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter) 3.5rem;
+    }
+
+    .stage-list {
+      max-width: var(--container);
+      margin: 0 auto;
+    }
+
+    .stage {
+      display: grid;
+      grid-template-columns: 140px 1fr auto;
+      gap: 3rem;
+      align-items: center;
+      padding: 2.5rem var(--gutter);
+      background: white;
+      border-top: 1px solid var(--border);
+      transition: background 0.25s;
+      position: relative;
+    }
+    .stage:last-child { border-bottom: 1px solid var(--border); }
+    .stage:hover { background: var(--green-tint); }
+
+    .stage-num-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .stage-num {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 1;
+      color: transparent;
+      -webkit-text-stroke: 1.5px var(--border);
+      letter-spacing: -0.04em;
+      transition: -webkit-text-stroke-color 0.3s;
+      user-select: none;
+      flex-shrink: 0;
+    }
+    .stage:hover .stage-num {
+      -webkit-text-stroke-color: var(--green);
+    }
+
+    .stage-content { }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: 1.625rem;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+      line-height: 1.15;
+    }
+
+    .stage-body {
+      font-size: 0.9375rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      max-width: 58ch;
+    }
+
+    .stage-tag {
+      flex-shrink: 0;
+      padding: 0.375rem 0.875rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-light);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition: border-color 0.25s, color 0.25s, background 0.25s;
+    }
+    .stage:hover .stage-tag {
+      border-color: var(--green);
+      color: var(--teal);
+      background: var(--green-subtle);
+    }
+
+    .for-section {
+      padding: var(--sp-xl) 0;
+    }
+    .for-grid {
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+    .for-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+    .for-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 1rem;
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.6;
+      padding: 1rem 1.25rem;
+      background: var(--light-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+    .for-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 0.55rem;
+    }
+
+    @media (max-width: 900px) {
+      .page-header-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .intro-band-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+      .intro-band-right { grid-template-columns: 1fr 1fr; }
+      .stage {
+        grid-template-columns: 80px 1fr;
+        gap: 1.5rem;
+      }
+      .stage-tag { display: none; }
+      .stage-num { font-size: 2.5rem; }
+      .for-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+    @media (max-width: 600px) {
+      .intro-band-right { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="topic-page">
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="home-c.html" class="nav-logo">
+      <span class="logo-wordmark">Bridge<em>4S</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="counselling-c.html">Counselling</a></li>
+      <li><a href="coaching-c.html" class="active">Coaching</a></li>
+      <li><a href="home-c.html#about">About</a></li>
+      <li><a href="home-c.html#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;margin-left:2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <div class="page-header">
+    <div class="page-header-inner">
+      <div class="header-left">
+        <a href="home-c.html" class="page-back animate-in">← Bridge4S</a>
+        <p class="page-eyebrow animate-in delay-1">Personal &amp; Professional Coaching</p>
+        <h1 class="page-title animate-in delay-2">
+          From where<br><em>you are</em><br>to who you're becoming.
+        </h1>
+        <p class="page-intro animate-in delay-3">One-on-one coaching for professionals ready to grow — in their career, their leadership, and their sense of direction. We start with your reality, not a framework.</p>
+        <a href="#" class="btn-primary animate-in delay-4">Talk to us <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+      </div>
+      <div class="header-right animate-in delay-3">
+        <div class="header-highlights">
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <div class="highlight-text">
+              One-on-one, over time
+              <span>Regular sessions with real accountability</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="highlight-text">
+              Coaches who've actually led
+              <span>30+ years of real leadership experience each</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20v-6M12 14l6.16-3.42A2 2 0 0 0 19 8.9V4.5"/><path d="M12 14 5.84 10.58A2 2 0 0 1 5 8.9V4.5"/><path d="M7.5 4.27 12 6.5l4.5-2.23"/></svg>
+            </div>
+            <div class="highlight-text">
+              A plan, not just talk
+              <span>Clear milestones built around your goals</span>
+            </div>
+          </div>
+          <div class="highlight-item">
+            <div class="highlight-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13.5 19.79 19.79 0 0 1 1.67 4.9 2 2 0 0 1 3.64 2.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l.81-.81a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.72 17z"/></svg>
+            </div>
+            <div class="highlight-text">
+              Starts with a free intro call
+              <span>No pressure, just an honest first conversation</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTRO BAND -->
+  <div class="intro-band">
+    <div class="intro-band-inner">
+      <div class="animate-in">
+        <h2 class="intro-band-title">Guidance from people<br>who've actually <em>led.</em></h2>
+        <p class="intro-band-body">Our coaches aren't certified generalists reciting frameworks. They spent decades leading teams and organisations before they ever coached anyone. We help you understand your current reality, your blind spots, and the most honest path forward. Not advisors on the sidelines — partners in the room.</p>
+      </div>
+      <div class="intro-band-right animate-in delay-2">
+        <div class="intro-fact">
+          <span class="fact-num">Career</span>
+          <p class="fact-label">Transitions, promotions, and pivots handled with clarity</p>
+        </div>
+        <div class="intro-fact">
+          <span class="fact-num">Lead</span>
+          <p class="fact-label">Executive presence and first-time manager coaching</p>
+        </div>
+        <div class="intro-fact">
+          <span class="fact-num">Life</span>
+          <p class="fact-label">Purpose and direction when the path forward is unclear</p>
+        </div>
+        <div class="intro-fact">
+          <span class="fact-num">1:1</span>
+          <p class="fact-label">Every engagement is personal, not a group programme</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROCESS STAGES -->
+  <div class="process-section">
+    <div class="process-header animate-in">
+      <span class="section-eyebrow">How it works</span>
+      <h2 class="section-title">The coaching process.</h2>
+      <p class="section-header section-body" style="margin-bottom:0">Every engagement is shaped around your goals, your constraints, and your pace.</p>
+    </div>
+    <div class="stage-list">
+      <div class="stage animate-in delay-1">
+        <div class="stage-num-wrap">
+          <span class="stage-num" aria-hidden="true">01</span>
+        </div>
+        <div class="stage-content">
+          <h3 class="stage-title">Intro Call</h3>
+          <p class="stage-body">A free 30-minute conversation to understand your goals, situation, and timeline. We listen before we advise — and we're honest about whether we're the right fit for you.</p>
+        </div>
+        <span class="stage-tag">Free</span>
+      </div>
+      <div class="stage animate-in delay-1">
+        <div class="stage-num-wrap">
+          <span class="stage-num" aria-hidden="true">02</span>
+        </div>
+        <div class="stage-content">
+          <h3 class="stage-title">Discovery</h3>
+          <p class="stage-body">An honest look at your current reality — strengths, blind spots, and what's actually holding you back. No flattery, no filler.</p>
+        </div>
+        <span class="stage-tag">Deep dive</span>
+      </div>
+      <div class="stage animate-in delay-2">
+        <div class="stage-num-wrap">
+          <span class="stage-num" aria-hidden="true">03</span>
+        </div>
+        <div class="stage-content">
+          <h3 class="stage-title">Coaching Plan</h3>
+          <p class="stage-body">A personalised roadmap with clear milestones, built around your goals and pace. Realistic, well-calibrated, and yours.</p>
+        </div>
+        <span class="stage-tag">Strategic</span>
+      </div>
+      <div class="stage animate-in delay-2">
+        <div class="stage-num-wrap">
+          <span class="stage-num" aria-hidden="true">04</span>
+        </div>
+        <div class="stage-content">
+          <h3 class="stage-title">Ongoing Sessions</h3>
+          <p class="stage-body">Regular 1:1 sessions with real accountability — not just conversation, but follow-through between calls.</p>
+        </div>
+        <span class="stage-tag">Ongoing</span>
+      </div>
+      <div class="stage animate-in delay-3">
+        <div class="stage-num-wrap">
+          <span class="stage-num" aria-hidden="true">05</span>
+        </div>
+        <div class="stage-content">
+          <h3 class="stage-title">Milestones &amp; Beyond</h3>
+          <p class="stage-body">Reviewing progress, recalibrating the plan, and preparing for what comes after the goals you started with are met.</p>
+        </div>
+        <span class="stage-tag">Closure</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHO IT'S FOR -->
+  <div class="for-section">
+    <div class="for-grid">
+      <div class="animate-in">
+        <span class="section-eyebrow">Who it's for</span>
+        <h2 class="section-title">People with momentum<br>and <em>questions.</em></h2>
+        <p style="font-size:1rem;color:var(--text-mid);line-height:1.85;margin-top:1rem;max-width:44ch;">You don't need a crisis to benefit from coaching. Many of the people we work with are doing fine on paper — they just want a sharper sense of direction.</p>
+      </div>
+      <div class="animate-in delay-2">
+        <ul class="for-list">
+          <li>Professionals navigating a career transition or promotion</li>
+          <li>First-time managers finding their leadership style</li>
+          <li>Founders and operators making high-stakes decisions alone</li>
+          <li>Anyone who feels stuck and wants an honest thinking partner</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-eyebrow">What clients say</span>
+        <h2 class="section-title">A few of the people<br>we've worked with.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-in delay-1">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Meera K.</p>
+            <p class="testimonial-detail">Senior Manager → Director, promoted within 8 months</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-2">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Arjun D.</p>
+            <p class="testimonial-detail">Founder · Found clarity in how he leads his team</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-3">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Kavya R.</p>
+            <p class="testimonial-detail">Career switch · Marketing to Product, 1 year in</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <div class="topic-cta">
+    <div class="topic-cta-inner">
+      <div class="topic-cta-copy animate-in">
+        <h2>Start with a conversation.</h2>
+        <p>No commitment, no pressure. Just an honest discussion about where you want to go and whether we can help you get there.</p>
+      </div>
+      <a href="#" class="btn-cta-white animate-in delay-2">
+        Talk to us
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="home-c.html" class="footer-brand">Bridge<em>4S</em></a>
+    <ul class="footer-links">
+      <li><a href="counselling-c.html">Counselling</a></li>
+      <li><a href="coaching-c.html">Coaching</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Bridge4S. All rights reserved.</p>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
