@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bridge4S — Counselling &amp; Consulting</title>
+  <link rel="stylesheet" href="../css/main.css">
+  <style>
+    /* ── FACING PAGES (LEDGER SPREAD) ──
+       Two quiet, precise dossier pages meet at a stitched spine —
+       one open book, two chapters. No numbering: these are two
+       distinct offerings, not steps in a sequence. */
+    .spread-section {
+      padding: var(--sp-xl) 0;
+    }
+
+    .spread-header {
+      text-align: center;
+    }
+    .spread-header .section-eyebrow { justify-content: center; }
+    .spread-header .section-eyebrow::before { display: none; }
+    .spread-header .section-title { max-width: 30ch; margin: 0 auto; }
+    .spread-header .section-body { max-width: 46ch; margin: 1rem auto 0; text-align: center; }
+
+    .spread {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 4rem;
+      position: relative;
+      background: white;
+    }
+    /* Fold shadow at the spine */
+    .spread::after {
+      content: '';
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 56px;
+      transform: translateX(-50%);
+      background: linear-gradient(to right, transparent, rgba(0,0,0,0.045), transparent);
+      pointer-events: none;
+    }
+
+    .spread-page {
+      padding: 3.5rem 3rem;
+      position: relative;
+      transition: background 0.3s;
+    }
+    .spread-page:first-child {
+      border-right: 1px dashed var(--border);
+    }
+    .spread-page:hover { background: var(--light-bg); }
+
+    .page-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4375rem 0.9375rem;
+      background: var(--green-tint);
+      border: 1px solid rgba(22,199,154,0.25);
+      border-radius: 2px;
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--green-dark);
+      margin-bottom: 2.25rem;
+    }
+    .spread-page.consulting-page .page-tab {
+      background: var(--teal-tint);
+      border-color: rgba(17,105,142,0.22);
+      color: var(--teal);
+    }
+
+    .page-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.875rem, 2.75vw, 2.375rem);
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      margin-bottom: 1.25rem;
+    }
+    .page-title em { font-style: italic; color: var(--teal); }
+    .spread-page.consulting-page .page-title em { color: var(--green-dark); }
+
+    .page-body {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.85;
+      margin-bottom: 1.75rem;
+    }
+
+    .page-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 2.25rem;
+    }
+    .page-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+      color: var(--text-mid);
+      line-height: 1.5;
+    }
+    .page-list li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      margin-top: 0.5rem;
+    }
+    .spread-page.consulting-page .page-list li::before { background: var(--teal); }
+
+    .page-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--teal);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      padding-bottom: 2px;
+      border-bottom: 1px solid currentColor;
+      transition: gap 0.2s var(--ease);
+    }
+    .spread-page.consulting-page .page-link { color: var(--green-dark); }
+    .page-link:hover { gap: 0.75rem; }
+    .page-link svg { transition: transform 0.2s var(--ease); }
+    .page-link:hover svg { transform: translateX(3px); }
+
+    @media (max-width: 900px) {
+      .spread { grid-template-columns: 1fr; }
+      .spread::after { display: none; }
+      .spread-page:first-child {
+        border-right: none;
+        border-bottom: 1px dashed var(--border);
+      }
+      .spread-page { padding: 2.5rem 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <span class="logo-wordmark">Bridge<em>4S</em></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="counselling.html">Counselling</a></li>
+      <li><a href="consulting.html">Consulting</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#" class="nav-cta">Talk to us <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0;margin-left:2px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg></a>
+    <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content animate-in">
+        <p class="hero-eyebrow">Expert guidance. Real experience.</p>
+        <h1 class="hero-title">
+          Bridging potential<br>
+          to <em>possibility.</em>
+        </h1>
+        <p class="hero-body">
+          Seasoned professionals with 30+ years across IT, FMCG, Banking and beyond —
+          helping students find their path, and organisations turn ideas into measurable outcomes.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">
+            Talk to us
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </a>
+          <a href="#services" class="btn-outline">See what we do</a>
+        </div>
+      </div>
+      <div class="hero-visual animate-in delay-2">
+        <div class="hero-stats">
+          <div class="hero-stat featured">
+            <span class="stat-num">30+</span>
+            <p class="stat-desc">Years of combined industry expertise per team member</p>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">5</span>
+            <p class="stat-desc">Industry experts on the team</p>
+          </div>
+          <div class="hero-stat">
+            <span class="stat-num">2</span>
+            <p class="stat-desc">Ways to work with us — Counselling and Consulting</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES: FACING PAGES -->
+  <section class="spread-section" id="services">
+    <div class="container">
+      <div class="section-header spread-header animate-in">
+        <span class="section-eyebrow">What we do</span>
+        <h2 class="section-title">Two chapters, one book.</h2>
+        <p class="section-body">Whether you're a student mapping out your future, or an organisation shaping what comes next — there's a path here for you.</p>
+      </div>
+
+      <div class="spread animate-in delay-1">
+        <a href="counselling.html" class="spread-page counselling-page" style="text-decoration:none;color:inherit;display:block;">
+          <span class="page-tab">Counselling</span>
+          <h3 class="page-title">For students<br>pursuing <em>higher education.</em></h3>
+          <p class="page-body">Expert, one-on-one guidance for students pursuing higher education in the US, Europe, and India — from shortlisting universities to crafting the application.</p>
+          <ul class="page-list">
+            <li>US, UK &amp; Europe university strategy</li>
+            <li>Profile assessment and shortlisting</li>
+            <li>Application and essay support</li>
+          </ul>
+          <span class="page-link">
+            Explore Counselling
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+        <a href="consulting.html" class="spread-page consulting-page" style="text-decoration:none;color:inherit;display:block;">
+          <span class="page-tab">Consulting</span>
+          <h3 class="page-title">For organisations<br>turning ideas into <em>outcomes.</em></h3>
+          <p class="page-body">We partner with organisations to transform ideas into measurable business outcomes — from strategy and advisory through to execution and sustained value.</p>
+          <ul class="page-list">
+            <li>IT strategy &amp; digital transformation</li>
+            <li>Project &amp; programme management</li>
+            <li>Business process optimisation</li>
+          </ul>
+          <span class="page-link">
+            Explore Consulting
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-left animate-in">
+          <span class="section-eyebrow">Who we are</span>
+          <h2 class="section-title">Experience that speaks for itself.</h2>
+          <p class="about-body">Bridge4S was built on a simple conviction: real guidance comes from real experience. Our team brings decades of leadership across India's most demanding sectors — and now channels that into helping students find direction, and organisations deliver on their most important initiatives.</p>
+          <p class="about-body">Not advisors on the sidelines. Partners in the room.</p>
+          <div class="industries">
+            <span class="industry-tag">IT</span>
+            <span class="industry-tag">FMCG</span>
+            <span class="industry-tag">Banking</span>
+            <span class="industry-tag">Manufacturing</span>
+            <span class="industry-tag">Education</span>
+            <span class="industry-tag">HR &amp; Leadership</span>
+          </div>
+        </div>
+        <div class="about-right animate-in delay-2">
+          <div class="about-numbers">
+            <div class="about-number">
+              <span class="big-num">30+</span>
+              <p class="num-label">Years of experience each</p>
+            </div>
+            <div class="about-number">
+              <span class="big-num">5</span>
+              <p class="num-label">Industry experts</p>
+            </div>
+            <div class="about-number">
+              <span class="big-num">2</span>
+              <p class="num-label">Ways we work with you</p>
+            </div>
+            <div class="about-number">
+              <span class="big-num">6</span>
+              <p class="num-label">Industries represented</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="team" id="team">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-eyebrow">The team</span>
+        <h2 class="section-title">The people behind Bridge4S.</h2>
+        <p class="section-body">Five seasoned professionals, one shared mission.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card animate-in delay-1">
+          <div class="team-avatar">R</div>
+          <p class="team-name">Rajesh Kumar</p>
+          <p class="team-role">Senior Counsellor</p>
+          <p class="team-bio">32 years in Education and Banking. Guided hundreds of students to top universities globally.</p>
+          <span class="team-years">32 years experience</span>
+        </div>
+        <div class="team-card animate-in delay-2">
+          <div class="team-avatar">P</div>
+          <p class="team-name">Priya Sharma</p>
+          <p class="team-role">Lead Consultant</p>
+          <p class="team-bio">30 years in FMCG and Business Leadership. Specialises in strategy execution and organisational transformation.</p>
+          <span class="team-years">30 years experience</span>
+        </div>
+        <div class="team-card animate-in delay-3">
+          <div class="team-avatar">A</div>
+          <p class="team-name">Anil Mehta</p>
+          <p class="team-role">IT &amp; Digital Transformation Consultant</p>
+          <p class="team-bio">35 years in IT and Corporate Leadership. Leads enterprise technology strategy and large-scale transformation programmes.</p>
+          <span class="team-years">35 years experience</span>
+        </div>
+        <div class="team-card animate-in delay-2">
+          <div class="team-avatar">S</div>
+          <p class="team-name">Sunita Patel</p>
+          <p class="team-role">Counselling Associate</p>
+          <p class="team-bio">28 years in International Education. Deep knowledge of US and European university systems.</p>
+          <span class="team-years">28 years experience</span>
+        </div>
+        <div class="team-card animate-in delay-3">
+          <div class="team-avatar">V</div>
+          <p class="team-name">Vikram Rao</p>
+          <p class="team-role">Business Process Consultant</p>
+          <p class="team-bio">31 years in Manufacturing and HR. Brings a practitioner's eye to process optimisation and operational excellence.</p>
+          <span class="team-years">31 years experience</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials" id="testimonials">
+    <div class="container">
+      <div class="section-header animate-in">
+        <span class="section-eyebrow">What students say</span>
+        <h2 class="section-title">A few of the journeys we've been part of.</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card animate-in delay-1">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Anjali T.</p>
+            <p class="testimonial-detail">Masters in Data Science · University of Edinburgh</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-2">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Rohan M.</p>
+            <p class="testimonial-detail">MBA · IE Business School, Madrid</p>
+          </div>
+        </div>
+        <div class="testimonial-card animate-in delay-3">
+          <div class="video-thumb">
+            <div class="play-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+          <div class="testimonial-info">
+            <p class="testimonial-name">Priyanka L.</p>
+            <p class="testimonial-detail">MSc Computer Science · TU Munich</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact-inner">
+        <div class="contact-copy animate-in">
+          <span class="section-eyebrow">Get in touch</span>
+          <h2 class="section-title">Ready to take the<br>next step?</h2>
+          <p>The best conversations start with a simple hello. Whether you're a student or an organisation — reach out and let's figure out where you want to go.</p>
+        </div>
+        <div class="contact-action animate-in delay-2">
+          <a href="#" class="btn-primary">
+            Talk to us
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style="flex-shrink:0"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.119.554 4.107 1.523 5.831L.057 23.7l6.02-1.475A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.846 0-3.574-.499-5.065-1.371l-.362-.215-3.749.919.936-3.659-.236-.375A9.933 9.933 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          </a>
+          <p class="contact-note">We typically respond within a few hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <a href="index.html" class="footer-brand">Bridge<em>4S</em></a>
+    <ul class="footer-links">
+      <li><a href="counselling.html">Counselling</a></li>
+      <li><a href="consulting.html">Consulting</a></li>
+    </ul>
+    <p class="footer-copy">© 2025 Bridge4S. All rights reserved.</p>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
